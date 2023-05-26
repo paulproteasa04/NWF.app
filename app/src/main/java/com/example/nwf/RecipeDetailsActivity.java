@@ -12,10 +12,13 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import com.example.nwf.Adapters.IngredientsAdapter;
+import com.example.nwf.Adapters.InstructionsAdapter;
 import com.example.nwf.Adapters.SimilarRecipeAdapter;
+import com.example.nwf.Listeners.InstructionsListener;
 import com.example.nwf.Listeners.RecipeClickListener;
 import com.example.nwf.Listeners.RecipeDetailsListener;
 import com.example.nwf.Listeners.SimilarRecipesListener;
+import com.example.nwf.Models.InstructionsResponse;
 import com.example.nwf.Models.RecipeDetailsResponse;
 import com.example.nwf.Models.SimilarRecipeResponse;
 import com.squareup.picasso.Picasso;
@@ -31,6 +34,7 @@ public class RecipeDetailsActivity extends AppCompatActivity {
     ProgressDialog dialog;
     IngredientsAdapter ingredientsAdapter;
     SimilarRecipeAdapter similarRecipeAdapter;
+    InstructionsAdapter instructionsAdapter;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -43,6 +47,7 @@ public class RecipeDetailsActivity extends AppCompatActivity {
         manager = new RequestManager(this);
         manager.getRecipeDetails(recipeDetailsListener, id);
         manager.getSimilarRecipes(similarRecipesListener, id);
+        manager.getInstructions(instructionsListener, id);
         dialog = new ProgressDialog(this);
         dialog.setTitle("Loading Details...");
         dialog.show();
@@ -99,6 +104,21 @@ public class RecipeDetailsActivity extends AppCompatActivity {
         public void onRecipeClicked(String id) {
             startActivity(new Intent(RecipeDetailsActivity.this, RecipeDetailsActivity.class)
                     .putExtra("id", id));
+        }
+    };
+
+    private final InstructionsListener instructionsListener = new InstructionsListener() {
+        @Override
+        public void didFetch(List<InstructionsResponse> response, String message) {
+            recycler_meal_instructions.setHasFixedSize(true);
+            recycler_meal_instructions.setLayoutManager(new LinearLayoutManager(RecipeDetailsActivity.this, LinearLayoutManager.VERTICAL, false));
+            instructionsAdapter = new InstructionsAdapter(RecipeDetailsActivity.this, response);
+            recycler_meal_instructions.setAdapter(instructionsAdapter);
+        }
+
+        @Override
+        public void didError(String message) {
+
         }
     };
 }

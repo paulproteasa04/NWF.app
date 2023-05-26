@@ -8,8 +8,11 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.view.ActionBarPolicy;
+import androidx.appcompat.view.menu.MenuBuilder;
+import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.example.nwf.Models.InstructionsResponse;
 import com.example.nwf.R;
 
 import java.util.List;
@@ -17,6 +20,12 @@ import java.util.List;
 public class InstructionsAdapter extends RecyclerView.Adapter<InstructionsViewHolder>{
 
     Context context;
+    List<InstructionsResponse> list;
+
+    public InstructionsAdapter(Context context, List<InstructionsResponse> list) {
+        this.context = context;
+        this.list = list;
+    }
 
     @NonNull
     @Override
@@ -29,6 +38,9 @@ public class InstructionsAdapter extends RecyclerView.Adapter<InstructionsViewHo
 
         holder.textView_instruction_name.setText(list.get(position).name);
         holder.recycler_instruction_steps.setHasFixedSize(true);
+        holder.recycler_instruction_steps.setLayoutManager(new LinearLayoutManager(context, LinearLayoutManager.VERTICAL, false));
+        InstructionStepAdapter stepAdapter = new InstructionStepAdapter(context, list.get(position).steps);
+        holder.recycler_instruction_steps.setAdapter(stepAdapter);
     }
 
     @Override
