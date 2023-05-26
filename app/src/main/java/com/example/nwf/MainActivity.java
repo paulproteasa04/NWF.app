@@ -93,9 +93,8 @@ public class MainActivity extends AppCompatActivity {
 
     private final AdapterView.OnItemSelectedListener spinnerSelectedListener = new AdapterView.OnItemSelectedListener() {
         @Override
-        public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+        public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
             tags.clear();
-            AdapterView<Adapter> adapterView = null;
             tags.add(adapterView.getSelectedItem().toString());
             manager.getRandomRecipes(randomRecipeResponseListener, tags);
             dialog.show();
