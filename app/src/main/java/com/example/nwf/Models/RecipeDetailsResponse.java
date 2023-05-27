@@ -13,6 +13,7 @@ public class RecipeDetailsResponse {
         public String sourceName;
         public String sourceUrl;
         public String spoonacularSourceUrl;
+        public int aggregateLikes;
         public double healthScore;
         public double spoonacularScore;
         public double pricePerServing;

@@ -11,12 +11,11 @@ public class Recipe {
     public boolean cheap;
     public boolean veryPopular;
     public boolean sustainable;
-    public boolean lowFodmap;
     public int weightWatcherSmartPoints;
     public String gaps;
-    public int preparationMinutes;
-    public int cookingMinutes;
+    public boolean lowFodmap;
     public int aggregateLikes;
+    public double spoonacularScore;
     public int healthScore;
     public String creditsText;
     public String license;

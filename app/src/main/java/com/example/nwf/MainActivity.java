@@ -9,7 +9,6 @@ import android.app.ProgressDialog;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
-import android.widget.Adapter;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Spinner;
@@ -59,7 +58,7 @@ public class MainActivity extends AppCompatActivity {
         });
 
         spinner = findViewById(R.id.spinner_tags);
-        ArrayAdapter<CharSequence> arrayAdapter = ArrayAdapter.createFromResource(
+        ArrayAdapter arrayAdapter = ArrayAdapter.createFromResource(
                 this,
                 R.array.tags,
                 R.layout.spinner_text
@@ -102,7 +101,7 @@ public class MainActivity extends AppCompatActivity {
         }
 
         @Override
-        public void onNothingSelected(AdapterView<?> parent) {
+        public void onNothingSelected(AdapterView<?> adapterView) {
 
         }
     };
