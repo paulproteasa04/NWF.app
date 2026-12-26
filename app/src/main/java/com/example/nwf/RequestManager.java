@@ -35,7 +35,7 @@ public class RequestManager {
 
     public void getRandomRecipes(RandomRecipeResponseListener listener, List<String> tags){
         CallRandomRecipes callRandomRecipes = retrofit.create(CallRandomRecipes.class);
-        Call<RandomRecipeApiResponse> call = callRandomRecipes.callRandomRecipe("YOUR_SPOONACULAR_API_KEY", "10", tags);
+        Call<RandomRecipeApiResponse> call = callRandomRecipes.callRandomRecipe(BuildConfig.SPOONACULAR_API_KEY, "10", tags);
         call.enqueue(new Callback<RandomRecipeApiResponse>() {
             @Override
             public void onResponse(Call<RandomRecipeApiResponse> call, Response<RandomRecipeApiResponse> response) {
@@ -55,7 +55,7 @@ public class RequestManager {
 
     public void getRecipeDetails(RecipeDetailsListener listener, int id){
         CallRecipeDetails callRecipeDetails = retrofit.create(CallRecipeDetails.class);
-        Call<RecipeDetailsResponse> call = callRecipeDetails.callRecipeDetails(id, context.getString(R.string.api_key));
+        Call<RecipeDetailsResponse> call = callRecipeDetails.callRecipeDetails(id, BuildConfig.SPOONACULAR_API_KEY);
         call.enqueue(new Callback<RecipeDetailsResponse>() {
             @Override
             public void onResponse(Call<RecipeDetailsResponse> call, Response<RecipeDetailsResponse> response) {
@@ -75,7 +75,7 @@ public class RequestManager {
 
     public void getSimilarRecipes(SimilarRecipesListener listener, int id){
         CallSimilarRecipes callSimilarRecipes = retrofit.create(CallSimilarRecipes.class);
-        Call<List<SimilarRecipeResponse>> call = callSimilarRecipes.callSimilarRecipe(id, "4", context.getString(R.string.api_key));
+        Call<List<SimilarRecipeResponse>> call = callSimilarRecipes.callSimilarRecipe(id, "4", BuildConfig.SPOONACULAR_API_KEY);
         call.enqueue(new Callback<List<SimilarRecipeResponse>>() {
             @Override
             public void onResponse(Call<List<SimilarRecipeResponse>> call, Response<List<SimilarRecipeResponse>> response) {
@@ -95,7 +95,7 @@ public class RequestManager {
 
     public void getInstructions(InstructionsListener listener, int id){
         CallInstructions callInstructions = retrofit.create(CallInstructions.class);
-        Call<List<InstructionsResponse>> call = callInstructions.callInstructions(id, context.getString(R.string.api_key));
+        Call<List<InstructionsResponse>> call = callInstructions.callInstructions(id, BuildConfig.SPOONACULAR_API_KEY);
         call.enqueue(new Callback<List<InstructionsResponse>>() {
 
             @Override
@@ -129,7 +129,7 @@ public class RequestManager {
         @GET("recipes/{id}/information")
         Call<RecipeDetailsResponse> callRecipeDetails(
                 @Path("id") int id,
-                @Query("apikey") String apiKey
+                @Query("apiKey") String apiKey
         );
     }
 

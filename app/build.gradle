@@ -2,6 +2,13 @@ plugins {
     id 'com.android.application'
 }
 
+// The Spoonacular key is read from local.properties, which is not committed.
+def localProperties = new Properties()
+def localPropertiesFile = rootProject.file('local.properties')
+if (localPropertiesFile.exists()) {
+    localPropertiesFile.withInputStream { localProperties.load(it) }
+}
+
 android {
     namespace 'com.example.nwf'
     compileSdk 33
@@ -14,6 +21,12 @@ android {
         versionName "1.0"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+
+        buildConfigField "String", "SPOONACULAR_API_KEY", "\"${localProperties.getProperty('spoonacular.apiKey', '')}\""
+    }
+
+    buildFeatures {
+        buildConfig true
     }
 
     buildTypes {

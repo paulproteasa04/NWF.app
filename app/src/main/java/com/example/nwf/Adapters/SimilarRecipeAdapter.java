@@ -41,8 +41,8 @@ public class SimilarRecipeAdapter extends RecyclerView.Adapter<SimilarRecipeView
     public void onBindViewHolder(@NonNull SimilarRecipeViewHolder holder, int position) {
         holder.textView_similar_title.setText(list.get(position).title);
         holder.textView_similar_title.setSelected(true);
-        holder.textView_similar_serving.setText(list.get(position).servings+"Persons");
-        Picasso.get().load("htps://spoonacular.com/recipeImages/"+list.get(position).id+"-556x370."+list.get(position).imageType).into(holder.imageView_similar);
+        holder.textView_similar_serving.setText(list.get(position).servings+" Persons");
+        Picasso.get().load("https://spoonacular.com/recipeImages/"+list.get(position).id+"-556x370."+list.get(position).imageType).into(holder.imageView_similar);
 
         holder.similar_recipe_holder.setOnClickListener(new View.OnClickListener() {
             @Override

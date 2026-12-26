@@ -85,6 +85,7 @@ public class MainActivity extends AppCompatActivity {
 
         @Override
         public void didError(String message) {
+            dialog.dismiss();
             Toast.makeText(MainActivity.this, message, Toast.LENGTH_SHORT).show();
 
         }

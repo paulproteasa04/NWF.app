@@ -1,11 +1,10 @@
 <resources>
     <string name="app_name">NWF</string>
-    <string name="api_key">YOUR_SPOONACULAR_API_KEY</string>
 
     <string-array name="tags">
         <item>main course</item>
         <item>side dish</item>
-        <item>desert</item>
+        <item>dessert</item>
         <item>appetizer</item>
         <item>salad</item>
         <item>bread</item>

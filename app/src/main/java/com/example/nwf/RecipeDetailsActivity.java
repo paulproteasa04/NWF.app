@@ -1,6 +1,7 @@
 package com.example.nwf;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.text.HtmlCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -69,7 +70,9 @@ public class RecipeDetailsActivity extends AppCompatActivity {
             dialog.dismiss();
             textView_meal_name.setText(response.title);
             textView_meal_source.setText(response.sourceName);
-            textView_meal_summary.setText(response.summary);
+            if (response.summary != null) {
+                textView_meal_summary.setText(HtmlCompat.fromHtml(response.summary, HtmlCompat.FROM_HTML_MODE_COMPACT));
+            }
             Picasso.get().load(response.image).into(imageView_meal_image);
 
             recycler_meal_ingredients.setHasFixedSize(true);
@@ -80,6 +83,7 @@ public class RecipeDetailsActivity extends AppCompatActivity {
 
         @Override
         public void didError(String message) {
+            dialog.dismiss();
             Toast.makeText(RecipeDetailsActivity.this, message, Toast.LENGTH_SHORT).show();
         }
     };
@@ -118,7 +122,7 @@ public class RecipeDetailsActivity extends AppCompatActivity {
 
         @Override
         public void didError(String message) {
-
+            Toast.makeText(RecipeDetailsActivity.this, message, Toast.LENGTH_SHORT).show();
         }
     };
 }

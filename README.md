@@ -2,7 +2,7 @@
 
 An Android app for finding recipes, written in Java in **May 2023**, when I was in high school. I built it with two teammates for the national *Hardcore Entrepreneur 3.0* contest, where we won a **Special Prize**.
 
-This is an early student project. Apart from removing the API key, the code is kept as it was in 2023, so please don't read it as an example of how I write code today.
+This is an early student project. Apart from a few bug fixes in December 2026, listed below, the code is as it was in 2023, so please don't read it as an example of how I write code today.
 
 ## What it does
 - Shows recipes by category (main course, soup, salad, breakfast and more)
@@ -29,15 +29,20 @@ Everything is in `app/src/main/java/com/example/nwf/`:
 
 ## Running it
 1. Get an API key from Spoonacular.
-2. Replace `YOUR_SPOONACULAR_API_KEY` in `app/src/main/res/values/strings.xml` and in `RequestManager.java`. Do not commit your key.
-3. Open the project in Android Studio and run the `app` module.
+2. Open the project in Android Studio, which creates a `local.properties` file in the main folder.
+3. Add this line to that file: `spoonacular.apiKey=your_key_here`. Git ignores the file, so the key stays on your computer.
+4. Sync the project and run the `app` module.
 
 The project has not been tested with current versions of Android Studio, which may ask for updates.
 
-## Known issues
-- Pictures of similar recipes do not load, because of a typo in the image address (`htps://`) in `SimilarRecipeAdapter.java`.
-- The recipe summary can show raw HTML tags.
-- The app expects the API key directly in the code, in two places. It should be loaded from a file kept out of the repository.
+## Bugs fixed in December 2026
+- Pictures of similar recipes did not load, because of a typo in the image address (`htps://`).
+- The recipe summary showed raw HTML tags.
+- The loading window stayed open when a request failed.
+- Errors while loading the instructions were not shown.
+- The dessert category was misspelled (`desert`), so it was sent to the API with the wrong name.
+- The number of servings had no space before "Persons".
+- The API key was written in the code. It is now read from `local.properties`.
 
 ## About the history
 The 2023 commits were originally uploaded as `.zip` files. In December 2026 I unpacked them so the code can be read on GitHub, removed the API key and the build files, and updated the author to my current account. The commit dates are the original ones.
